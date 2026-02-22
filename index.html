@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple One-Page Website</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #e2e8f0;
+        --accent: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top right, #1d4ed8 0%, var(--bg) 55%);
+        min-height: 100vh;
+      }
+
+      .container {
+        width: min(900px, 92%);
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 1rem 0;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+        margin-left: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding: 5rem 0 3rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        margin: 0 0 1rem;
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      .hero p {
+        max-width: 60ch;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .button {
+        display: inline-block;
+        background: var(--accent);
+        color: #0b1120;
+        border: none;
+        border-radius: 999px;
+        padding: 0.75rem 1.25rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .features {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin: 2.5rem 0 4rem;
+      }
+
+      .feature {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        backdrop-filter: blur(3px);
+      }
+
+      footer {
+        border-top: 1px solid rgba(148, 163, 184, 0.3);
+        padding: 1.25rem 0 2rem;
+        font-size: 0.9rem;
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <div class="logo">ONEPAGE</div>
+        <div>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero" id="about">
+        <h1>Build something simple and beautiful.</h1>
+        <p>
+          This is a lightweight single-page website template you can use as a
+          starting point for your own idea. It is fast, responsive, and easy to
+          customize.
+        </p>
+        <button class="button" id="cta-button">Say hello</button>
+      </section>
+
+      <section class="features" id="features">
+        <article class="feature">
+          <h2>Responsive</h2>
+          <p>Looks good on mobile, tablet, and desktop screens.</p>
+        </article>
+        <article class="feature">
+          <h2>Minimal</h2>
+          <p>Just one HTML file with built-in CSS and JavaScript.</p>
+        </article>
+        <article class="feature" id="contact">
+          <h2>Ready to tweak</h2>
+          <p>Change colors, text, and sections to match your project.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="container">© <span id="year"></span> OnePage Demo</footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('cta-button').addEventListener('click', () => {
+        window.alert('Thanks for visiting your new one-page site!');
+      });
+    </script>
+  </body>
+</html>
